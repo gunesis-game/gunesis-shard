@@ -89,7 +89,7 @@ export class ProgramStarter {
 
   #problems(output: string): string[] {
     const lines = output.split(/\r?\n/).filter((line) => line.trim() !== '');
-    const errors = lines.filter((line) => /\berror\b/i.test(line));
+    const errors = lines.filter((line) => /\berror\b|undefined reference|multiple definition/i.test(line));
     return errors.length > 0 ? errors.slice(0, 20) : lines.slice(-10);
   }
 }

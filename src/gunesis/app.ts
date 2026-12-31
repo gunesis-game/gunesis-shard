@@ -4,7 +4,7 @@ import type { GroupChannel } from '../../config/group-channel.ts';
 import { ProjectRunner } from '../../config/gunesis/project-runner.ts';
 import type { Mount } from '../../config/mount.ts';
 import type { StopContext } from '../../config/stop-context.ts';
-import { OwnApp } from '../own-app.ts';
+import { ShardApp } from '../shard-app.ts';
 import type { Programs } from '../programs.ts';
 import type { Backup } from './backup.ts';
 import type { Incoming } from './incoming.ts';
@@ -18,7 +18,7 @@ export class App implements GroupChannel<'gunesis'> {
   readonly #runner: ProjectRunner;
 
   constructor(mount: Mount, incoming: Incoming, messages: Messages, work: Work, releases: Releases, versions: Versions, backup: Backup, _programs: Programs) {
-    this.#runner = new ProjectRunner(new OwnApp(), mount, incoming, messages, work, releases, versions, backup);
+    this.#runner = new ProjectRunner(new ShardApp(), mount, incoming, messages, work, releases, versions, backup);
   }
 
   handle(context: Context): Promise<Response> {
